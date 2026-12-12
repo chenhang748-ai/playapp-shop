@@ -18,22 +18,22 @@ input{width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--lin
 .ch{display:flex;gap:6px;overflow-x:auto;padding:7px 0 2px;scrollbar-width:none}.ch::-webkit-scrollbar{display:none}
 .ch b{border:1px solid var(--line);background:var(--card);border-radius:100px;padding:6px 11px;font-size:12.5px;font-weight:400;white-space:nowrap}
 .ch b.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
-.r{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.r{display:grid;grid-template-columns:44px minmax(0,1fr) 58px;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:start}
 .r:last-child{border-bottom:0}
-.ic{flex:0 0 44px;width:44px;height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;color:#fff;overflow:hidden;background-size:cover;background-position:center}
-.ic img{width:100%;height:100%;object-fit:cover;display:block}
-.m{flex:1;min-width:0}
-.n{font-weight:650;font-size:14.5px;line-height:1.3;word-break:break-word}
-.d{font-size:12px;color:var(--sub);margin-top:2px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.ic{width:44px;height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;color:#fff;overflow:hidden;background-size:cover}
+.ic img{width:44px;height:44px;object-fit:cover;display:block;border-radius:11px}
+.m{min-width:0;overflow:hidden}
+.n{font-weight:650;font-size:14.5px;line-height:1.35;overflow-wrap:anywhere}
+.d{font-size:12px;color:var(--sub);margin-top:2px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .mt{font-size:10.5px;color:var(--sub);margin-top:4px;display:flex;gap:5px;flex-wrap:wrap;align-items:center}
-.t{border-radius:5px;padding:1px 5px;font-size:10px;font-weight:600}
+.t{border-radius:5px;padding:1px 5px;font-size:10px;font-weight:600;white-space:nowrap}
 .ok{background:var(--okb);color:var(--ok)}.rk{background:var(--warnb);color:var(--warn)}.no{background:var(--nob);color:var(--no)}.kk{background:var(--chip);color:var(--sub)}
-.b{flex:0 0 60px;width:60px;text-align:center}
-.p{font-weight:750;font-size:14px;color:var(--gold)}
-.btn{border:0;border-radius:8px;padding:6px 2px;font-size:11.5px;font-weight:650;cursor:pointer;white-space:nowrap;margin-top:4px;display:block;width:100%}
+.b{width:58px;text-align:center}
+.p{font-weight:750;font-size:14px;color:var(--gold);line-height:1.3}
+.btn{border:0;border-radius:8px;padding:6px 0;font-size:11.5px;font-weight:650;cursor:pointer;white-space:nowrap;margin-top:4px;display:block;width:100%}
 .b1{background:var(--chip);color:var(--ink);border:1px solid var(--line)}.b2{background:var(--acc);color:#fff}
-.dt{margin-top:7px;padding:9px 11px;border-radius:10px;background:var(--chip);font-size:12px;color:var(--sub);display:none}
-.dt.on{display:block}.dt code{font-size:10.5px;background:var(--card);padding:1px 5px;border-radius:4px;word-break:break-all}
+.dt{margin-top:7px;padding:9px 11px;border-radius:10px;background:var(--chip);font-size:12px;color:var(--sub);display:none;line-height:1.6}
+.dt.on{display:block}.dt code{font-size:10.5px;background:var(--card);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
 .more{width:100%;padding:12px;border-radius:12px;border:1px dashed var(--line);background:0;color:var(--sub);font-size:13.5px;margin:12px 0}
 .cart{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:none}
 .cart.on{display:block}.ci{max-width:760px;margin:0 auto;display:flex;gap:10px;align-items:center}
@@ -76,8 +76,8 @@ let F={k:'all',q:''},shown=0,pool=[],cart=JSON.parse(localStorage.getItem('dkc')
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const initial=s=>{const m=String(s).match(/[A-Za-z0-9]/);return m?m[0].toUpperCase():String(s).slice(0,1)};
 function iconHTML(r){
-  const u=iconOf(r[0]), bg=CLR[r[5]]||CLR.other, ini=initial(r[0]);
-  if(u) return `<div class="ic"><img src="${u}" alt="" loading="lazy" onerror="this.parentNode.style.background='${bg}';this.parentNode.textContent='${ini}';this.remove()"></div>`;
+  const u=iconOf(r[0]),bg=CLR[r[5]]||CLR.other,ini=initial(r[0]);
+  if(u)return `<div class="ic"><img src="${u}" alt="" loading="lazy" onerror="this.parentNode.style.background='${bg}';this.parentNode.textContent='${ini}';this.remove()"></div>`;
   return `<div class="ic" style="background:${bg}">${ini}</div>`;
 }
 function draw(){
