@@ -1,7 +1,6 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark"><title>玩机资源库</title>
-<script src="https://cdn.jsdelivr.net/gh/chenhang748-ai/playapp-shop@main/icons.js"></script>
 <style>
 :root{--bg:#f4f5f7;--card:#fff;--ink:#16181c;--sub:#5f646d;--line:#e3e5ea;--acc:#0b62d6;--gold:#a8791f;--ok:#0f7b3f;--okb:#e3f5e9;--warn:#8a6410;--warnb:#fdf1d2;--no:#b02a2a;--nob:#fbe6e6;--chip:#eaeef4}
 @media(prefers-color-scheme:dark){:root{--bg:#0f1113;--card:#1a1d21;--ink:#eceef2;--sub:#a3a8b1;--line:#2e3238;--acc:#4c96ff;--gold:#e0b25c;--ok:#5cd08a;--okb:#12341f;--warn:#e8c063;--warnb:#332c14;--no:#ff7b7b;--nob:#3a1a1a;--chip:#22262b}}
@@ -65,9 +64,10 @@ h2.sec{font-size:16.5px;margin:24px 0 8px}
 <script>
 const $=s=>document.querySelector(s),Q='https://pan.quark.cn/s/5c74d48f8a36';
 const R=JSON.parse(document.getElementById('data').textContent);
-const ICONS=window.ICONS||{};
+let ICONS=window.ICONS||{},IMAP={};
 const norm=s=>String(s).replace(/[（）()\s·\-_]/g,'').replace(/版$/,'').toLowerCase();
-const IMAP={};for(const k in ICONS)IMAP[norm(k)]=ICONS[k];
+const buildMap=()=>{IMAP={};for(const k in ICONS)IMAP[norm(k)]=ICONS[k];};
+buildMap();
 const iconOf=n=>ICONS[n]||IMAP[norm(n)]||'';
 const T=[['AirSign 本机签名','ok','中文 IPA 签名工具，不用电脑，自带无线配对','https://github.com/'],['SideStore / SideInstaller','ok','用自己 Apple ID 自签，iOS 27 最稳的路子','https://sideinstaller.net/install.html'],['Swipt 跳过开屏广告','ok','自动点掉开屏广告的跳过按钮，需配对 + 回环 VPN','https://github.com/swipt-automation/swipt/releases'],['LiveContainer','ok','免签名跑 IPA，配合 SideStore','https://github.com/LiveContainer/LiveContainer'],['AdGuard DNS 描述文件','ok','系统级 DNS 去广告，拦穿山甲/广点通域名','https://adguard-dns.io/']];
 const CLR={game:'linear-gradient(135deg,#f76707,#f59f00)',tool:'linear-gradient(135deg,#1971c2,#4dabf7)',media:'linear-gradient(135deg,#a61e4d,#e64980)',social:'linear-gradient(135deg,#2b8a3e,#51cf66)',photo:'linear-gradient(135deg,#5f3dc4,#9775fa)',util:'linear-gradient(135deg,#0b7285,#22b8cf)',other:'linear-gradient(135deg,#495057,#868e96)'};
@@ -76,9 +76,9 @@ let F={k:'all',q:''},shown=0,pool=[],cart=JSON.parse(localStorage.getItem('dkc')
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const initial=s=>{const m=String(s).match(/[A-Za-z0-9]/);return m?m[0].toUpperCase():String(s).slice(0,1)};
 function iconHTML(r){
-  const u=iconOf(r[0]);
-  if(u) return `<div class="ic"><img src="${u}" alt="" loading="lazy" onerror="this.parentNode.style.background='${CLR[r[5]]||CLR.other}';this.parentNode.textContent='${initial(r[0])}';this.remove()"></div>`;
-  return `<div class="ic" style="background:${CLR[r[5]]||CLR.other}">${initial(r[0])}</div>`;
+  const u=iconOf(r[0]), bg=CLR[r[5]]||CLR.other, ini=initial(r[0]);
+  if(u) return `<div class="ic"><img src="${u}" alt="" loading="lazy" onerror="this.parentNode.style.background='${bg}';this.parentNode.textContent='${ini}';this.remove()"></div>`;
+  return `<div class="ic" style="background:${bg}">${ini}</div>`;
 }
 function draw(){
   const ok=R.filter(r=>r[3]==='ok').length,rk=R.filter(r=>r[3]==='risk').length,no=R.filter(r=>r[3]==='no').length;
@@ -114,5 +114,13 @@ $('#py').onclick=()=>{let t=cart.reduce((a,x)=>a+ +x[1],0);if(cart.length>=5&&t>
   $('#ol').textContent=`共 ${cart.length} 件，合计 ¥${t.toFixed(t%1?1:0)}`;$('#on').textContent=n;$('#sh').classList.add('on');};
 $('#cx').onclick=()=>$('#sh').classList.remove('on');
 $('#cp').onclick=()=>{navigator.clipboard?.writeText($('#on').textContent);$('#cp').textContent='已复制';};
-draw();
+function boot(){
+  if(Object.keys(ICONS).length){draw();return;}
+  const s=document.createElement('script');
+  s.src='https://cdn.jsdelivr.net/gh/chenhang748-ai/playapp-shop@main/icons.js';
+  s.onload=()=>{ICONS=window.ICONS||{};buildMap();draw();};
+  s.onerror=()=>draw();
+  document.head.appendChild(s);
+}
+boot();
 </script></body></html>
