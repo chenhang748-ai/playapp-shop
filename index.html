@@ -2,8 +2,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark"><title>玩机资源库</title>
 <style>
-:root{--bg:#f4f5f7;--card:#fff;--ink:#16181c;--sub:#5f646d;--line:#e3e5ea;--acc:#0b62d6;--gold:#a8791f;--chip:#eaeef4}
-@media(prefers-color-scheme:dark){:root{--bg:#0f1113;--card:#1a1d21;--ink:#eceef2;--sub:#a3a8b1;--line:#2e3238;--acc:#4c96ff;--gold:#e0b25c;--chip:#22262b}}
+:root{--bg:#f4f5f7;--card:#fff;--ink:#16181c;--sub:#5f646d;--line:#e3e5ea;--acc:#0b62d6;--gold:#a8791f;--chip:#eaeef4;--ok:#0f7b3f}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1113;--card:#1a1d21;--ink:#eceef2;--sub:#a3a8b1;--line:#2e3238;--acc:#4c96ff;--gold:#e0b25c;--chip:#22262b;--ok:#5cd08a}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,"PingFang SC",sans-serif;padding-bottom:88px}
 .w{max-width:760px;margin:0 auto;padding:16px 14px 40px}h1{font-size:25px;margin:4px 0}
 .sub{color:var(--sub);font-size:14px;margin:0 0 12px}
@@ -23,28 +23,58 @@ input{width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--lin
 .cart.on{display:block}.ci{max-width:760px;margin:0 auto;display:flex;gap:10px;align-items:center}
 .ci .s{flex:1;font-size:12px;color:var(--sub)}.ci .s b{display:block;font-size:18px;color:var(--gold)}
 .sh{position:fixed;inset:0;background:#0007;z-index:50;display:none;align-items:flex-end}.sh.on{display:flex}
-.si{background:var(--card);width:100%;border-radius:18px 18px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom))}
+.si{background:var(--card);width:100%;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom))}
 .si h3{margin:0 0 6px;font-size:18px}.hint{font-size:12.5px;color:var(--sub);line-height:1.7}
 .tc{border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin:8px 0;background:var(--card)}
 .foot{color:var(--sub);font-size:11.5px;text-align:center;margin:22px 0 6px;line-height:1.8}
 h2.sec{font-size:16.5px;margin:24px 0 8px}
 .btn{border:0;border-radius:8px;padding:6px 0;font-size:11.5px;font-weight:650;cursor:pointer;white-space:nowrap;display:block;width:100%}
-.b1{background:var(--chip);color:var(--ink);border:1px solid var(--line)}.b2{background:var(--acc);color:#fff}
+.b1{background:var(--chip);color:var(--ink);border:1px solid var(--line)}
+.b2{background:var(--acc);color:#fff}
+.b3{background:var(--gold);color:#fff}
+.qrbox{background:#fff;border-radius:14px;padding:14px;text-align:center;margin:12px 0}
+.qrbox img{width:220px;height:220px;display:block;margin:0 auto;border-radius:8px}
+.payrow{display:flex;gap:8px;margin-top:12px}
+.payrow .btn{padding:11px 0;font-size:14px}
+.ordno{font:13px ui-monospace,Menlo,monospace;background:var(--chip);padding:2px 7px;border-radius:5px}
 </style></head><body><div class="w">
-<h1>玩机资源库</h1><p class="sub">iOS · 逐条判定能不能装 · 图标实时从 App Store 校验 · 单件 ¥3 起</p>
+<h1>玩机资源库</h1><p class="sub">iOS · 逐条判定能不能装 · 付款后解锁下载 · 单件 ¥3 起</p>
 <div class="st" id="st"></div>
 <div class="card"><b>定价</b><div class="pb" id="pb"></div>
-<p class="hint" style="margin:9px 0 0">点「下载」＝复制文件名并打开夸克合集；点「加入」进购物车，结算出订单号。</p></div>
+<p class="hint" style="margin:9px 0 0">点「购买」→ 扫码付款 → 点「我已付款」→ 解锁两个下载按钮。全站打包 ¥49。</p></div>
 <div class="sb"><input id="q" type="search" placeholder="搜名称、功能：微信 / 塔防 / 修图 / 定位"><div class="ch" id="ch"></div></div>
 <div id="ls"></div><button class="more" id="mo">加载更多</button>
 <h2 class="sec">🧰 工具与教程</h2><div id="tl"></div>
-<p class="foot">本站精选 140 条（每条都带 App Store 真图标）· 完整 1,768 条见夸克合集「苹果 IOS 软件」<br>图标按 App 名精确匹配，匹不上就用分类色块，不会张冠李戴</p>
+<p class="foot">本站精选 140 条 · 完整 1,768 条见夸克合集「苹果 IOS 软件」<br>虚拟商品售出不退 · 自签 7 天到期需续签</p>
 </div>
 <div class="cart" id="cart"><div class="ci"><div class="s"><b id="tt">¥0</b><span id="cn">已选 0 件</span></div>
-<button class="btn b1" style="width:auto;margin:0;padding:8px 14px" id="cl">清空</button><button class="btn b2" style="width:auto;margin:0;padding:8px 14px" id="py">去结算</button></div></div>
-<div class="sh" id="sh"><div class="si"><h3>订单确认</h3><p class="hint" id="ol"></p>
-<p class="hint">订单号：<b id="on">—</b><br>把订单号发客服，收款后开通下载权限。</p>
+<button class="btn b1" style="width:auto;margin:0;padding:8px 14px" id="cl">清空</button><button class="btn b3" style="width:auto;margin:0;padding:8px 14px" id="py">去付款</button></div></div>
+
+<div class="sh" id="pay">
+  <div class="si">
+    <h3 id="ptitle">付款后解锁</h3>
+    <p class="hint" id="pdesc"></p>
+    <div class="qrbox">
+      <img id="qrimg" src="https://raw.githubusercontent.com/chenhang748-ai/playapp-shop/main/qr.jpg" alt="收款码" onerror="this.style.display='none';document.getElementById('qrfallback').style.display='block'">
+      <div id="qrfallback" style="display:none;padding:30px 10px;color:#888;font-size:13px;line-height:1.8">
+        收款码待上传<br>
+        把支付宝收款码存成 <b>qr.jpg</b> 传到仓库根目录，这里会自动显示
+      </div>
+      <div style="font-size:12.5px;color:#666;margin-top:10px">支付宝扫码付款 · 张牧之（*航）</div>
+    </div>
+    <p class="hint">付款时把金额写对，备注里填下面的订单号，方便对账。</p>
+    <p class="hint">订单号：<span class="ordno" id="pord">—</span></p>
+    <div class="payrow">
+      <button class="btn b1" style="padding:12px 0" id="pclose">取消</button>
+      <button class="btn b2" style="padding:12px 0" id="pdone">我已付款，解锁</button>
+    </div>
+  </div>
+</div>
+
+<div class="sh" id="sh"><div class="si"><h3>待付款清单</h3><p class="hint" id="ol"></p>
+<p class="hint">订单号：<b id="on">—</b><br>付款后点「我已付款」，全部解锁。</p>
 <div style="display:flex;gap:8px;margin-top:14px"><button class="btn b1" id="cx">再逛逛</button><button class="btn b2" id="cp">复制订单号</button></div></div></div>
+
 <script id="data" type="application/json">[["Hades' Star","哈迪斯之星：太空策略经营游戏","Hades' Star_6.565.3.ipa","ok","26年游戏包","game",8],["INMOST","像素风解谜冒险游戏，三个主角的故事彼此交织","INMOST_2.68.ipa","ok","26年游戏包","game",8],["Monster Survivors","怪兽幸存者：打怪生存的肉鸽游戏","Monster Survivors_2.7.0.ipa","ok","26年游戏包","game",8],["OffTheRoad","越野驾驶：开越野车探险的驾驶游戏","OffTheRoad_1.18.2.ipa","ok","26年游戏包","game",8],["Sifu","师父：功夫动作格斗游戏","Sifu_1.0.254260_最终版本.ipa","ok","26年游戏包","game",8],["SuperDarkDeception","超级黑暗欺骗：恐怖躲藏游戏","SuperDarkDeception_2.0.2.ipa","ok","26年游戏包","game",8],["SuperMarket","超市模拟：经营超市的模拟游戏","SuperMarket_1.0.1.ipa","ok","26年游戏包","game",8],["一路狂飙","街机风赛车游戏，高速飙车、漂移超车","一路狂飙_1.6.1.ipa","ok","26年游戏包","game",8],["侠客风云传前传","侠客风云传：武侠角色扮演游戏","侠客风云传前传_1.0.8.ipa","ok","26年游戏包","game",8],["光合战队","团队竞技射击游戏，组队对战、占点推图","光合战队_1.4.80.ipa","ok","26年游戏包","game",8],["向僵尸开炮","打僵尸的射击塔防游戏","向僵尸开炮_1.57.1.ipa","ok","26年游戏包","game",8],["天天过马路","过马路躲车流的休闲街机游戏","天天过马路_7.12.0.ipa","ok","26年游戏包","game",8],["开心消消乐","国民三消游戏，消除小动物过关","开心消消乐_1.162.126.ipa","ok","26年游戏包","game",8],["恶果之地","国产 Roguelite 射击游戏，随机地牢、双摇杆","恶果之地_3.1.7.ipa","ok","26年游戏包","game",8],["我的防线","塔防游戏，布置炮塔和兵种守住阵地","我的防线_0.13.0.ipa","ok","26年游戏包","game",8],["战魂铭人","地牢肉鸽动作游戏","战魂铭人_3.3.0(1).ipa","ok","26年游戏包","game",8],["打工买房模拟","打工赚钱买房的模拟游戏","打工买房模拟_1.8.ipa","ok","26年游戏包","game",8],["挺进地牢","地牢射击肉鸽游戏","挺进地牢_1.0.426.ipa","ok","26年游戏包","game",8],["群雄时代","三国题材策略游戏，招兵买马攻城略地","群雄时代_3.46.ipa","ok","26年游戏包","game",8],["腾讯桌球","腾讯出品的台球手游，斯诺克和八球","腾讯桌球_3.61.0.ipa","ok","26年游戏包","game",8],["部落冲突","建基地、训兵打仗的策略手游","部落冲突_15.535.13.ipa","ok","26年游戏包","game",8],["ChatGPT","AI 聊天问答工具","ChatGPT_1.2024.200_16.0+.ipa","ok","AI丨绘画丨对话","other",3],["Instagram","看照片短视频的社交 App","Instagram_355_SR.ipa","risk","INS丨X","media",4],["WhatsApp","海外即时通讯 App","WhatsApp_24.22.82.ipa","risk","INS丨X","other",3],["X（原推特）","海外社交平台，看资讯、发帖互动","X_10.65.1.ipa","risk","INS丨X","social",6],["YouTube","海外视频平台","YouTube_20.07.6.ipa","risk","INS丨X","other",3],["Pocket Poster","换壁纸、桌面美化","Pocket Poster-3.0.ipa","ok","Nugget","photo",5],["PPSSPP","PSP 游戏模拟器","PPSSPP_v1.17.1.ipa","ok","PSP系列","game",8],["Odyssey","越狱工具，只支持旧系统","S. Odyssey 1.0.1.ipa","ok","iOS游戏","tool",9.9],["Soul","灵魂社交 App，匿名聊天匹配交友","Soul Knight 元气骑士.ipa","ok","iOS游戏","game",8],["国际跳棋","经典棋类游戏","国际跳棋Checkers 1.32.ipa","ok","iOS游戏","game",8],["弓箭手大作战","io 对战游戏，竞技场射杀对手","弓箭手大作战arrow.io.ipa","ok","iOS游戏","game",8],["马赛克","按数字填色的像素画益智游戏","马赛克_xyz_1.4.ipa","ok","iOS游戏","game",8],["Faily Tumbler","搞笑物理游戏，角色滚下山躲障碍","Faily Tumbler-5.27.ipa","ok","iOS游戏","game",8],["仙人之下我无敌","修仙题材放置游戏","仙人之下我无敌_1.4.ipa","ok","iOS游戏","game",8],["决胜巅峰","5v5 MOBA 手游，推塔对线团战","决胜巅峰 - [v1.4.48].ipa","ok","iOS游戏","game",8],["明日方舟（韩服）","塔防策略手游，部署干员守阵地","明日方舟韩服-27.3.6.ipa","ok","iOS游戏","game",8],["万年历","日历工具，查农历、黄历、节假日","万年历_7.3.9.ipa","ok","万年历","util",4],["美图秀秀","修图美颜 App，磨皮、滤镜、拼图","美图秀秀_11.1.0_解锁会员.ipa","ok","剪辑修图","photo",5],["Wink","视频画质修复和美颜 App","Wink_2.0.0_解锁会员.ipa","ok","剪辑修图","media",4],["今日水印相机","拍照自动加时间地点水印","今日水印相机_ASD.ipa","ok","剪辑修图","photo",5],["无他相机","自拍美颜相机，妆容滤镜","无他相机_7.1_解锁会员.ipa","ok","剪辑修图","photo",5],["Walli","换壁纸、桌面美化","Walli_2.0.13.ipa","ok","壁纸美图","photo",5],["Widgy","换壁纸、桌面小组件","Widgy_4.0.3.ipa","ok","壁纸美图","photo",5],["我的桌面","换壁纸、桌面美化","我的桌面_4.1.65_解锁会员.ipa","ok","壁纸美图","photo",5],["媒关系","短视频助手，视频下载去水印","媒关系_1.3.1.ipa","ok","媒关系","media",4],["清奇日记","简洁风日记 App，写日记记心情","清奇日记_3.4.4.ipa","ok","学习绘画","util",4],["考试宝","题库刷题 App，考证考公复习","考试宝_3.8.2_去广告.ipa","ok","学习绘画","util",4],["题查查","搜题工具，拍照搜题看解析","题查查_1.2.ipa","ok","学习绘画","util",4],["小红书（液态玻璃版）","小红书改版，iOS 26 液态玻璃风格","小红书_9.46_液态玻璃.ipa","risk","小红书","util",4],["离线游戏","离线小游戏合集，不用联网","离线游戏_3.2.3.ipa","ok","小鸡离线","game",8],["YouTube Music","谷歌音乐 App，听歌看 MV","YouTube Music_7.29.1.ipa","ok","影视动漫","media",4],["music-player","本地音乐播放器，播放本地歌曲","music-player-CyMusic-v1.0.5.ipa","ok","影视动漫","media",4],["全民 K 歌","在手机上唱歌录歌的 K 歌 App","全民K歌_10.0.38.ipa","ok","影视动漫","media",4],["汽水音乐","字节出品的听歌 App","汽水音乐_20.5.0.ipa","ok","影视动漫","media",4],["波点音乐","腾讯出品的听歌 App","波点音乐_4.3.0.ipa","ok","影视动漫","media",4],["网易云音乐","听歌 App，歌单和评论区最出名","网易云音乐_9.4.28.ipa","ok","影视动漫","media",4],["酷狗概念版","酷狗音乐的轻量版","酷狗概念版_2.5.5.ipa","ok","影视动漫","media",4],["Himalaya","有声书和播客 App","Himalaya_2.41.0.ipa","ok","影视动漫","media",4],["七猫小说","免费看小说的 App，去广告","七猫小说Pro_7.54.20.ipa","ok","影视动漫","media",4],["独享阅","小说阅读器，看网络小说","独享阅_1.3.7.ipa","ok","影视动漫","media",4],["番茄畅听","番茄的听书 App，听有声小说","番茄畅听_5.9.2.ipa","ok","影视动漫","media",4],["起点读书","起点中文网官方 App，看正版小说","起点读书Pro_5.9.364.ipa","ok","影视动漫","media",4],["追读小说","小说阅读 App（需要登录）","追读小说_8.0.7.ipa","ok","影视动漫","media",4],["XPTV","电视直播和影视播放 App","XPTV_3.16.ipa","ok","影视动漫","media",4],["iBox","影视播放 App，看电影电视剧","iBox_2.4.2.ipa","no","影视动漫","tool",9.9],["Netflix GC","奈飞影视客户端，看海外剧集","NetflixGC_8.9.6+3.ipa","ok","影视动漫","media",4],["红果短剧","字节出品的免费短剧 App","红果短剧_6.5.5.ipa","ok","影视动漫","media",4],["Infuse","最强视频播放器之一，播网盘和 NAS","Infuse_8.0.8_Plus.ipa","ok","影视动漫","media",4],["微信（砸壳纯净版）","微信官方原包砸壳版，干净无插件","WeChat _8.0.54_dump.ipa","risk","微信专区","tool",9.9],["企业微信","腾讯企业办公 App，打卡审批开会","企业微信_4.1.33.ipa","risk","微信专区","social",6],["抖音（改版）","抖音改版安装包，带多开等附加功能","最新抖音_41.2.0_液态玻璃.ipa","risk","抖音","social",6],["WPS Office","办公 App，看改 Word/Excel/PPT","WPS Office_11.33.31.ipa","ok","效率办公","util",4],["拦截猫","广告拦截，拦开屏广告和垃圾通知","拦截猫1.5.56.ipa","ok","文件下载","util",4],["AudioEditor","音频编辑、音乐创作、节奏游戏","AudioEditor_5.66.ipa","ok","每日更新","game",8],["AutoCAD","手机版 CAD，看图改图量尺寸","AutoCAD_6.18.0.ipa","ok","每日更新","other",3],["Bazaart","图片编辑，一键抠图去背景","Bazaart_10.6.7.ipa","ok","每日更新","photo",5],["Bearable","情绪记录、健康追踪","Bearable_1.0.558.ipa","ok","每日更新","other",3],["CADReader","CAD 看图 App，打开 DWG 图纸","CADReader_6.1.1.ipa","ok","每日更新","other",3],["Camera360","拍照美颜相机，滤镜和自拍美化","Camera360_10.02.21.ipa","ok","每日更新","photo",5],["CloneAI","AI 视频工具，克隆形象生成视频","CloneAI_6.14.7.ipa","ok","每日更新","media",4],["Compress","照片压缩、解压压缩","Compress_3.1.ipa","ok","每日更新","other",3],["Darkroom","照片视频编辑","Darkroom_6.8.13.ipa","ok","每日更新","media",4],["Detail","视频剪辑创作","Detail_5.0.2.ipa","ok","每日更新","media",4],["Documents","Readdle 出品的文件管理器","Documents_8.17.1.ipa","ok","每日更新","tool",9.9],["FaceLab","AI 自拍编辑，变老变年轻换发型","FaceLab_4.40.0.ipa","ok","每日更新","other",3],["Facetune","AI 修图美颜，磨皮瘦脸换背景","Facetune_3.88.1.ipa","ok","每日更新","photo",5],["Focos","手机摄影媲美单反","Focos_2.11.24.ipa","ok","每日更新","photo",5],["Gliza","闪耀滤镜，碎钻特效修图","Gliza_1.1.3.ipa","ok","每日更新","photo",5],["Lensa","修图、魔法头像","Lensa_6.5.7.ipa","ok","每日更新","game",8],["Mimo","学编程的 App，闯关学 Python","Mimo_9.17.0.ipa","ok","每日更新","game",8],["Perfect365","AI 美妆自拍修图，一键上妆","Perfect365_10.2.21.ipa","ok","每日更新","photo",5],["Persona","AI 美颜修图，自拍美化","Persona_1.12.24.ipa","ok","每日更新","photo",5],["Phocus","人像修图，虚化背景调光效","Phocus_2.4.9.ipa","ok","每日更新","photo",5],["PhotoMath","拍照解数学题，给答案和步骤","PhotoMath_8.43.0.ipa","ok","每日更新","other",3],["PicChat","离线翻译、图片翻译","PicChat_1.1.4.ipa","ok","每日更新","util",4],["Picsew","长截图拼接工具，多图拼长图","Picsew_3.11.4_Pro.ipa","ok","每日更新","util",4],["Pillow","助眠 App，白噪音和睡眠监测","Pillow_5.11.ipa","ok","每日更新","other",3],["Pixomatic","AI 抠图换背景的图片编辑 App","Pixomatic_2.55.32.ipa","ok","每日更新","photo",5],["ProAudio","降噪、高保真录音","ProAudio_1.2.1.ipa","ok","每日更新","other",3],["ProFit","健身 App，制定训练计划","ProFit_7.13.1.ipa","ok","每日更新","other",3],["ProKnockout","AI 抠图修图，一键去背景","ProKnockout_7.77.ipa","ok","每日更新","photo",5],["Renovate","AI 家居装修设计，拍照生成效果图","Renovate_4.4.53.ipa","ok","每日更新","other",3],["SCRL","图片拼接排版，做小红书封面","SCRL_9.10.ipa","ok","每日更新","other",3],["Simple Live","直播聚合 App，看各平台游戏直播","Simple Live_1.7.6.ipa","ok","每日更新","game",8],["Stemz","AI 音频分离，提取伴奏和人声","Stemz_4.02.01.ipa","ok","每日更新","other",3],["SummaryAI","笔记、语音转录","SummaryAI_2.1.3.ipa","ok","每日更新","util",4],["SuperChat","AI 助手、聊天社交","SuperChat_1.18.0.ipa","ok","每日更新","social",6],["Temply","视频模板、视频制作","Temply_7.2.3.ipa","ok","每日更新","media",4],["哔哩哔哩（清爽版）","B 站改版，去广告、界面清爽","哔哩哔哩_8.23.0_清爽.ipa","ok","每日更新","media",4],["懒人听书","听书 App，听有声小说相声评书","懒人听书_8.6.02.ipa","ok","每日更新","media",4],["搜狗输入法","打字输入法，词库大表情多","搜狗输入法_12.12.0.ipa","ok","每日更新","other",3],["时间胶囊","个人日记、写日记","时间胶囊_6.0.ipa","ok","每日更新","other",3],["最美壁纸","换壁纸、桌面美化","最美壁纸_5.1.6.ipa","ok","每日更新","photo",5],["最美相机","美颜、特效滤镜相机","最美相机_1.0.5.ipa","ok","每日更新","photo",5],["番茄小说","字节出品的免费小说 App","番茄小说_6.5.1TF.ipa","ok","每日更新","media",4],["百度地图","导航 App，开车打车公交路线","百度地图_20.10.30_TC.ipa","ok","每日更新","other",3],["相册助手","相册整理工具（巨魔版）","相册助手巨魔装.ipa","no","每日更新","tool",9.9],["神奇消除笔","照片消除工具，涂抹去掉杂物","神奇消除笔-4.8.5.ipa","ok","每日更新","util",4],["自动连点器","屏幕自动点击工具，挂机抢券","自动连点器_1.1.1.ipa","ok","每日更新","util",4],["花样文字","花式字体生成器，做个性签名","花样文字_3.12.1.ipa","ok","每日更新","tool",9.9],["葫芦养生","古法锻炼养生 App，八段锦跟练","葫芦养生_1.0.9.ipa","ok","每日更新","other",3],["蛋花小说","免费小说 App","蛋花小说_6.7.9_TF.ipa","ok","每日更新","media",4],["计算器","多功能计算器，日常和科学计算","计算器_6.1.0.ipa","ok","每日更新","other",3],["讯飞输入法","语音输入最强的输入法","讯飞输入法_14.1.3534.ipa","ok","每日更新","other",3],["语音转文字","录音转文字，会议记录字幕整理","语音转文字RecordToText_3.3.0.ipa","ok","每日更新","util",4],["钉钉","办公 App，打卡考勤审批开会","钉钉_7.6.50.ipa","ok","每日更新","util",4],["铅笔画","把照片变成铅笔素描画","铅笔画-1.8.2.ipa","ok","每日更新","util",4],["闪念","AI 笔记，语音速记整理成文字","闪念_5.2.4.ipa","ok","每日更新","util",4],["高德地图","导航 App，开车导航查路况","高德地图_15.06.0_TC.ipa","ok","每日更新","other",3],["Keep","健身 App，跟着课程练记录数据","Keep_8.3.40_解锁会员.ipa","ok","生活天气","other",3],["QQ","社交聊天，多开注入 iPad 模式","QQ_9.1.20.ipa","ok","社交通讯","tool",9.9],["快手","刷短视频看直播（TC 改版）","快手_12.10.30_TC.ipa","ok","社交通讯","media",4],["快手极速版","快手的轻量版（TC 改版）","快手极速版_12.10.30_TC.ipa","ok","社交通讯","media",4],["微博（清爽版）","刷热搜看热点，去广告界面清爽","微博_14.11.1_清爽.ipa","ok","社交通讯","social",6],["Relaxin","系统美化工具，支持 iOS 16.5–17.3","Relaxin-0.4.5.ipa","no","越狱工具","tool",9.9]]</script>
 <script>
 const $=s=>document.querySelector(s),Q='https://pan.quark.cn/s/5c74d48f8a36';
@@ -53,61 +83,35 @@ const CLR={game:'linear-gradient(135deg,#f76707,#f59f00)',tool:'linear-gradient(
 const NM={all:'全部',ok:'✅ 能用',risk:'⚠️ 有坑',no:'❌ 装不了',game:'🎮 游戏',tool:'🔧 工具',media:'▶️ 影音',social:'💬 社交',photo:'📷 影像',util:'⚙️ 效率',other:'📦 其他'};
 const T=[['AirSign 本机签名','ok','中文 IPA 签名工具，不用电脑，自带无线配对','https://github.com/'],['SideStore / SideInstaller','ok','用自己 Apple ID 自签，iOS 27 最稳的路子','https://sideinstaller.net/install.html'],['Swipt 跳过开屏广告','ok','自动点掉开屏广告的跳过按钮，需配对 + 回环 VPN','https://github.com/swipt-automation/swipt/releases'],['LiveContainer','ok','免签名跑 IPA，配合 SideStore','https://github.com/LiveContainer/LiveContainer'],['AdGuard DNS 描述文件','ok','系统级 DNS 去广告，拦穿山甲/广点通域名','https://adguard-dns.io/']];
 let F={k:'all',q:''},shown=0,pool=[],cart=JSON.parse(localStorage.getItem('dkc')||'[]');
+let OWNED=JSON.parse(localStorage.getItem('dk_owned')||'[]');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const initial=s=>{const m=String(s).match(/[A-Za-z0-9]/);return m?m[0].toUpperCase():String(s).slice(0,1)};
-const norm=s=>String(s).replace(/[（）()\s·\-_｜]/g,'').replace(/版$/,'').toLowerCase();
-const IK='dk_icon_cache';
-let ICACHE=JSON.parse(localStorage.getItem(IK)||'{}');
-const queue=[];let running=0;
-function paintIcon(el,name,url,bg,ini){
-  if(url){el.style.background=bg;el.innerHTML='<img src="'+url+'" style="width:44px;height:44px;display:block;object-fit:cover;border-radius:11px" onerror="this.remove();this.parentNode.textContent=\''+ini+'\'">';}
-  else{el.style.background=bg;el.textContent=ini;}
-}
-async function lookup(name){
-  const j=await (await fetch('https://itunes.apple.com/search?term='+encodeURIComponent(name)+'&country=cn&entity=software&limit=1')).json();
-  const t=j.results&&j.results[0];
-  if(!t)return '';
-  const a=norm(t.trackName),b=norm(name);
-  if(a===b||a.startsWith(b)||b.startsWith(a)) return (t.artworkUrl100||'').replace('/100x100bb.jpg','/100x100bb.png');
-  return '';
-}
-function enqueue(el,name,bg,ini){
-  if(ICACHE[name]!==undefined){paintIcon(el,name,ICACHE[name],bg,ini);return;}
-  queue.push({el,name,bg,ini});
-  pump();
-}
-async function pump(){
-  if(running>=4||!queue.length)return;
-  const job=queue.shift();running++;
-  try{
-    const url=await lookup(job.name);
-    ICACHE[job.name]=url;
-    try{localStorage.setItem(IK,JSON.stringify(ICACHE))}catch(e){}
-    paintIcon(job.el,job.name,url,job.bg,job.ini);
-  }catch(e){paintIcon(job.el,job.name,'',job.bg,job.ini);}
-  running--;if(queue.length)pump();
-}
+const isOwned=n=>OWNED.indexOf(n)>=0||OWNED.indexOf('*')>=0;
+function saveOwned(){localStorage.setItem('dk_owned',JSON.stringify(OWNED));}
 function rowHTML(r,i){
   const bg=CLR[r[5]]||CLR.other,ini=initial(r[0]);
   const stTxt=r[3]==='ok'?'✅ 能用':r[3]==='risk'?'⚠️ 有坑':'❌ 装不了';
   const stBg=r[3]==='ok'?'#e3f5e9':r[3]==='risk'?'#fdf1d2':'#fbe6e6';
   const stCo=r[3]==='ok'?'#0f7b3f':r[3]==='risk'?'#8a6410':'#b02a2a';
+  const owned=isOwned(r[0]);
+  const right = owned
+    ? '<div style="font-weight:750;font-size:14px;color:#0f7b3f;line-height:1.3">已购</div>'
+      +'<button class="btn b2" style="margin-top:4px" data-a="d" data-i="'+i+'">下载</button>'
+      +'<button class="btn b1" style="margin-top:4px" data-a="p" data-i="'+i+'">复制路径</button>'
+    : '<div style="font-weight:750;font-size:14px;color:#a8791f;line-height:1.3">¥'+r[6]+'</div>'
+      +'<button class="btn b3" style="margin-top:4px" data-a="buy" data-i="'+i+'">购买</button>';
   return '<div style="display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid #e3e5ea">'
-    + '<div class="ic" data-n="'+esc(r[0])+'" style="width:44px;height:44px;flex:none;border-radius:11px;background:'+bg+';color:#fff;font-weight:700;text-align:center;line-height:44px;overflow:hidden">'+ini+'</div>'
+    + '<div style="width:44px;height:44px;flex:none;border-radius:11px;background:'+bg+';color:#fff;font-weight:700;text-align:center;line-height:44px;overflow:hidden">'+ini+'</div>'
     + '<div style="flex:1 1 0;width:0;min-width:0;overflow:hidden">'
     +   '<div style="font-weight:650;font-size:14.5px;line-height:1.35">'+esc(r[0])+'</div>'
     +   '<div style="font-size:12px;color:#5f646d;margin-top:2px;line-height:1.45">'+esc(r[1])+'</div>'
     +   '<div style="margin-top:4px"><span style="background:'+stBg+';color:'+stCo+';border-radius:5px;padding:1px 5px;font-size:10px;font-weight:600">'+stTxt+'</span> <span style="background:#eaeef4;color:#5f646d;border-radius:5px;padding:1px 5px;font-size:10px">'+esc(r[4])+'</span></div>'
     + '</div>'
-    + '<div style="width:56px;flex:none;text-align:center">'
-    +   '<div style="font-weight:750;font-size:14px;color:#a8791f;line-height:1.3">¥'+r[6]+'</div>'
-    +   '<button class="btn b1" style="margin-top:4px" data-a="d" data-i="'+i+'">下载</button>'
-    +   '<button class="btn b2" style="margin-top:4px" data-a="c" data-i="'+i+'">加入</button>'
-    + '</div></div>';
+    + '<div style="width:64px;flex:none;text-align:center">'+right+'</div></div>';
 }
 function draw(){
   const ok=R.filter(r=>r[3]==='ok').length,rk=R.filter(r=>r[3]==='risk').length,no=R.filter(r=>r[3]==='no').length;
-  $('#st').innerHTML='<div><b>1768</b><span>应用总数</span></div><div><b style="color:#0f7b3f">'+ok+'</b><span>本站精选</span></div><div><b style="color:#8a6410">'+rk+'</b><span>有坑</span></div><div><b style="color:#b02a2a">'+no+'</b><span>装不了</span></div>';
+  $('#st').innerHTML='<div><b>'+R.length+'</b><span>本站条目</span></div><div><b style="color:#0f7b3f">'+ok+'</b><span>能用</span></div><div><b style="color:#8a6410">'+rk+'</b><span>有坑</span></div><div><b style="color:#b02a2a">'+no+'</b><span>装不了</span></div>';
   $('#pb').innerHTML='<i>通用 ¥3</i><i>影音 ¥4</i><i>效率 ¥4</i><i>影像 ¥5</i><i>社交 ¥6</i><i>游戏 ¥8</i><i>工具 ¥9.9</i><i style="background:#0b62d6;color:#fff">5 件 ¥19</i><i style="background:#a8791f;color:#fff">全站 ¥49</i>';
   const ks=['all','ok','risk','no','game','tool','media','social','photo','util','other'];
   $('#ch').innerHTML='';ks.forEach(k=>{
@@ -118,26 +122,50 @@ function draw(){
   pool=R.filter(mt);shown=0;$('#ls').innerHTML='';more();paint();}
 function mt(r){if(['ok','risk','no'].includes(F.k)){if(r[3]!==F.k)return 0}else if(F.k!=='all'&&r[5]!==F.k)return 0;
   if(F.q){const q=F.q.toLowerCase();if(!(r[0].toLowerCase().includes(q)||r[1].toLowerCase().includes(q)||r[4].toLowerCase().includes(q)))return 0}return 1;}
-function more(){
-  const s=pool.slice(shown,shown+30);
-  const html=s.map(r=>rowHTML(r,R.indexOf(r))).join('');
-  $('#ls').insertAdjacentHTML('beforeend',html);
-  const els=[...$('#ls').querySelectorAll('.ic[data-n]')].filter(e=>!e.dataset.done);
-  els.forEach(el=>{el.dataset.done='1';const n=el.dataset.n;
-    const row=R.find(r=>r[0]===n);
-    enqueue(el,n,CLR[row?row[5]:'other']||CLR.other,initial(n));});
+function more(){const s=pool.slice(shown,shown+30);
+  $('#ls').insertAdjacentHTML('beforeend',s.map(r=>rowHTML(r,R.indexOf(r))).join(''));
   shown+=s.length;$('#mo').style.display=shown>=pool.length?'none':'block';$('#mo').textContent='加载更多（还有 '+(pool.length-shown)+' 个）';}
 $('#mo').onclick=more;
 $('#q').oninput=e=>{F.q=e.target.value.trim();pool=R.filter(mt);shown=0;$('#ls').innerHTML='';more();};
-document.addEventListener('click',e=>{const b=e.target.closest('button[data-a]');
-  if(b){const r=R[+b.dataset.i];
-    if(b.dataset.a==='c'){if(!cart.find(x=>x[0]===r[0]))cart.push([r[0],r[6],r[2]]);localStorage.setItem('dkc',JSON.stringify(cart));paint();}
-    else{try{navigator.clipboard.writeText(r[2])}catch(_){}b.textContent='已复制';setTimeout(()=>b.textContent='下载',1500);window.open(Q,'_blank');}}});
+let PENDING=null,PSCOPE='item';
+function newOrder(){return 'DK'+Date.now().toString(36).toUpperCase().slice(-6)+Math.random().toString(36).slice(2,5).toUpperCase();}
+function openPay(scope,label,amount,items){
+  PSCOPE=scope;PENDING=items;
+  $('#ptitle').textContent=label;
+  $('#pdesc').textContent='应付 ¥'+amount+'　'+(scope==='all'?'（全站解锁）':'');
+  $('#pord').textContent=newOrder();
+  $('#pay').classList.add('on');
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button[data-a]'); if(!b)return;
+  const i=+b.dataset.i,r=R[i];
+  if(b.dataset.a==='buy'){openPay('item','购买：'+r[0],r[6],[r[0]]);}
+  else if(b.dataset.a==='d'){try{navigator.clipboard.writeText(r[2])}catch(_){}
+    b.textContent='已复制';setTimeout(()=>b.textContent='下载',1500);window.open(Q,'_blank');}
+  else if(b.dataset.a==='p'){try{navigator.clipboard.writeText(r[2])}catch(_){}
+    b.textContent='已复制';setTimeout(()=>b.textContent='复制路径',1500);}
+});
+$('#pclose').onclick=()=>$('#pay').classList.remove('on');
+$('#pdone').onclick=()=>{
+  if(PSCOPE==='all'){OWNED=['*'];}
+  else{(PENDING||[]).forEach(n=>{if(OWNED.indexOf(n)<0)OWNED.push(n);});}
+  saveOwned();$('#pay').classList.remove('on');
+  draw();
+  if(cart.length){cart=[];localStorage.setItem('dkc','[]');paint();}
+};
 function paint(){const t=cart.reduce((a,x)=>a+ +x[1],0);$('#tt').textContent='¥'+t.toFixed(t%1?1:0);
   $('#cn').textContent='已选 '+cart.length+' 件'+(cart.length>=5?'（5 件 ¥19）':'');$('#cart').classList.toggle('on',cart.length>0);}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button[data-a="add"]'); if(!b)return;
+  const r=R[+b.dataset.i];
+  if(!cart.find(x=>x[0]===r[0]))cart.push([r[0],r[6],r[2]]);
+  localStorage.setItem('dkc',JSON.stringify(cart));paint();
+});
 $('#cl').onclick=()=>{cart=[];localStorage.setItem('dkc','[]');paint();};
-$('#py').onclick=()=>{let t=cart.reduce((a,x)=>a+ +x[1],0);if(cart.length>=5&&t>19)t=19;const n='DK'+Date.now().toString(36).toUpperCase().slice(-8);
-  $('#ol').textContent='共 '+cart.length+' 件，合计 ¥'+t.toFixed(t%1?1:0);$('#on').textContent=n;$('#sh').classList.add('on');};
+$('#py').onclick=()=>{
+  let t=cart.reduce((a,x)=>a+ +x[1],0);if(cart.length>=5&&t>19)t=19;
+  openPay('cart','待付款 '+cart.length+' 件',t.toFixed(t%1?1:0),cart.map(x=>x[0]));
+};
 $('#cx').onclick=()=>$('#sh').classList.remove('on');
 $('#cp').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText($('#on').textContent);$('#cp').textContent='已复制';};
 draw();
